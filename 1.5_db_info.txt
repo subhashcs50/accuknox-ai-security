@@ -1,0 +1,8 @@
+To be honest, I haven't built a standalone database project from scratch yet, so I don't have a complex SQL schema repository to link here. Most of my hands-on database work so far has been on the security and logging side rather than database development.
+
+For example, while running my VulnBank VAPT lab in Docker, I interacted with a pre-built PostgreSQL database (vulnerable_bank)—mainly focusing on testing SQL injection flaws like authentication bypass payloads through Burp Suite rather than writing the backend schema myself. In my Wazuh SOC and T-Pot honeypot labs, I also worked with Elastic Stack and Kibana to filter, query, and analyze security logs and attack telemetry.
+
+The closest Python-and-database code I've written myself is the SQLite integration in Tasks 1.1 and 1.3 of this assignment, where I created tables and inserted API/CSV data using parameterized queries.
+
+
+Git Link:- https://github.com/maremallasubhash/VAPT-Web-Application-Security-Lab
