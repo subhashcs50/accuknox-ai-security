@@ -1,0 +1,15 @@
+A standard SQL database fits the bill if you want to query for exact matches – e.g. lookup a user given their email address, or an alert given its source IP. A vector database operates on a different basis – you don't typically store your data as-is, you transform it (potentially along with some other inputs such as audio and/or images) to produce so-called embeddings (vectors, i.e. arrays of numbers) and then index these to allow you to perform 'similarity' queries (i.e. Using cos(θ) or other functions) to locate data that is semantically similar, but may have little lexical overlap.
+
+My hypothetical problem:
+
+An assistant to aid their analysts in responding to alerts. Upon the generation of an alert, the assistant queries a large database of historical incidents, remediation procedures and Wazuh rules in order to identify related, previous, incidents and highlight the most pertinent information to guide the analyst.
+
+Which vector database I'd choose and why:
+
+I would consider using Qdrant here (or ChromaDB, should I just be seeking to build a proof-of-concept to run on my desktop). Qdrant would seem well-suited to this security-related scenario given:
+
+Docker container and so can be deployed on-prem or in your own VPC, so that sensitive log and incident information is not transmitted to an external provider.
+
+Supports metadata filtering, i.e. can be queried to return only incidents matching certain vectors and also having, say, a given level of severity, originating from a particular IP, associated with a specific CVE etc.
+
+Will scale from being run as a single container in a developer's environment to being queried against potentially very large numbers of log entries in a production deployment.

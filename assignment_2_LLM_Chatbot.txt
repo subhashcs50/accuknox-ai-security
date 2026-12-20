@@ -1,0 +1,12 @@
+1) I would rate my self at 'C'
+
+
+2)To create a working chatbot with an LLM, you'll need more than just passing the user's input to the LLM and returning what the LLM replies with. Several other pieces are required.
+
+A front end and API Gateway: Users type their input here and see the chatbot's reply. The API (e.g. Via a web framework) also handles authentication, limits the number of requests a user can make, tracks their session and so on. I.e. stops people abusing your service.
+
+Input guardrails: Having formerly been involved in cybersecurity, this is one area I'd emphasise. All inputs into your LLMs should go through some degree of checking. E.g. try to identify if someone is attempting a prompt injection attack. Ensure no sensitive information e.g. passwords, PII etc. slips through. Discard 'nonsense' inputs.
+
+An Orchestrator: This links the above parts together. Could be a Python script you write yourself, or one of a range of tools including LangChain. It receives the input from the chatbot, appends system prompts as required, decides if the chatbot needs to access some documentation(s) or invoke one or more 'tools', and prepares a prompt for the LLM.
+
+A memory for the chat: Your LLM will have no idea what exchanges the user has had previously. Some form of short term memory (e.g. Redis, database etc) needs to be implemented to hold the chat history.

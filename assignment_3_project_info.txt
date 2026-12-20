@@ -1,0 +1,8 @@
+1)https://github.com/maremallasubhash/SOC-Lab-with-Wazuh
+
+2)
+>Integrating all the pieces-Wazuh, Suricata, Sysmon, auditd, VirusTotal and n8n-was a learning curve    in terms of log formats, network communication and webhooks, on both Ubuntu 22.04.5 and Windows.
+
+>I also struggled a bit with AR (Active Response) in general, and specifically with Telegram alerts and host containment, as avoiding false positives and loops while allowing normal operation is not trivial.
+
+>Getting past the VirusTotal API rate limits, and suppressing noise during an attack, required quite a bit of adjustment and fine tuning.
